@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Professional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Darker+Grotesque:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #0a0a0a;
+            --paper: #f8f6f1;
+            --cream: #ebe7dd;
+            --accent: #c9593e;
+            --accent-dark: #a84832;
+            --sage: #7a8b6e;
+            --muted: #6b6b6b;
+            --glass: rgba(248, 246, 241, 0.85);
+            --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.12);
+            --shadow-strong: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --font-display: 'Cormorant Garamond', serif;
+            --font-body: 'Darker Grotesque', sans-serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--paper);
+            color: var(--ink);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .nav.scrolled {
+            padding: 1rem 3rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--ink);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s var(--transition-smooth);
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-auth {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            padding: 0.8rem 1.8rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-smooth);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+        }
+
+        .btn-outline:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border: 1px solid var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .btn-large {
+            padding: 1.2rem 2.8rem;
+            font-size: 0.9rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 3rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 140%;
+            background: linear-gradient(135deg, var(--cream) 0%, transparent 70%);
+            border-radius: 0 0 0 50%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero-tag {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 40px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 300;
+            line-height: 1.05;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-title span {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            font-weight: 400;
+            color: var(--muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--muted);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .scroll-indicator svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 3rem;
+            background: var(--cream);
+            position: relative;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .section-tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-frame {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: linear-gradient(145deg, var(--sage) 0%, #5a6b4e 100%);
+            overflow: hidden;
+        }
+
+        .about-image-frame::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            right: -1rem;
+            bottom: -1rem;
+            border: 1px solid var(--ink);
+            z-index: -1;
+        }
+
+        .about-image-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        .about-content h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content p {
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .skill-item::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .skill-item span {
+            font-weight: 500;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            padding: 8rem 3rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .portfolio-item {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            cursor: pointer;
+            background: var(--cream);
+        }
+
+        .portfolio-item::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 60%);
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .portfolio-item:hover::before {
+            opacity: 0.7;
+        }
+
+        .portfolio-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--cream) 0%, #d4d0c4 100%);
+            transition: transform 0.6s var(--transition-smooth);
+        }
+
+        .portfolio-item:hover .portfolio-placeholder {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            z-index: 2;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .portfolio-item:hover .portfolio-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .portfolio-info h4 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-info p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 8rem 3rem;
+            background: var(--ink);
+            color: var(--paper);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(201, 89, 62, 0.1) 0%, transparent 70%);
+        }
+
+        .quote-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-section .section-tag {
+            color: var(--accent);
+        }
+
+        .quote-section .section-title {
+            color: var(--paper);
+            margin-bottom: 3rem;
+        }
+
+        .quote-form {
+            display: grid;
+            gap: 1.5rem;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(248, 246, 241, 0.6);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            font-family: var(--font-body);
+            font-size: 1rem;
+            padding: 1rem 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--paper);
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            cursor: pointer;
+        }
+
+        .form-group select option {
+            background: var(--ink);
+        }
+
+        .quote-form .btn-primary {
+            margin-top: 1rem;
+            justify-content: center;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 8rem 3rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 3rem;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            transition: all 0.4s var(--transition-smooth);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .pricing-card.featured {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 0.4rem 1rem;
+        }
+
+        .pricing-tier {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-amount {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-amount span {
+            font-size: 1rem;
+            color: var(--muted);
+        }
+
+        .pricing-card.featured .pricing-amount span {
+            color: rgba(248, 246, 241, 0.5);
+        }
+
+        .pricing-description {
+            color: var(--muted);
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .pricing-card.featured .pricing-description {
+            color: rgba(248, 246, 241, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .pricing-card.featured .pricing-features li {
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--sage);
+            font-weight: 700;
+        }
+
+        .pricing-card .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .pricing-card.featured .btn-outline {
+            border-color: var(--paper);
+            color: var(--paper);
+        }
+
+        .pricing-card.featured .btn-outline:hover {
+            background: var(--paper);
+            color: var(--ink);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--ink);
+            color: var(--paper);
+            padding: 4rem 3rem 2rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: rgba(248, 246, 241, 0.6);
+            font-size: 1rem;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(248, 246, 241, 0.6);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--paper);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: rgba(248, 246, 241, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: var(--paper);
+            max-width: 480px;
+            width: 100%;
+            padding: 3rem;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s var(--transition-smooth);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted);
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--ink);
+        }
+
+        .modal h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .modal .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .modal .form-group input {
+            background: var(--cream);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: var(--ink);
+        }
+
+        .modal .form-group input:focus {
+            border-color: var(--accent);
+        }
+
+        .modal .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .modal-switch {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .modal-switch a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Admin Panel Styles */
+        .admin-panel {
+            display: none;
+            min-height: 100vh;
+            background: var(--cream);
+        }
+
+        .admin-panel.active {
+            display: flex;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 2rem;
+            min-height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .admin-logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .admin-nav {
+            list-style: none;
+        }
+
+        .admin-nav li {
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            color: rgba(248, 246, 241, 0.6);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .admin-nav a:hover,
+        .admin-nav a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--paper);
+        }
+
+        .admin-nav a svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .admin-main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem 3rem;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .admin-header h1 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-card h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+        }
+
+        .stat-card .change {
+            font-size: 0.85rem;
+            color: var(--sage);
+            margin-top: 0.5rem;
+        }
+
+        .stat-card .change.negative {
+            color: var(--accent);
+        }
+
+        .admin-table {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .admin-table-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            text-align: left;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-table th {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            background: var(--cream);
+        }
+
+        .admin-table tr:hover {
+            background: var(--cream);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-radius: 20px;
+        }
+
+        .status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-badge.completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.in-progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        /* Payment Modal */
+        .payment-form {
+            margin-top: 2rem;
+        }
+
+        .card-input {
+            position: relative;
+        }
+
+        .card-input input {
+            padding-right: 60px;
+        }
+
+        .card-icons {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0.5;
+        }
+
+        .payment-summary {
+            background: var(--cream);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .payment-summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-summary-row.total {
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            padding-top: 0.75rem;
+            margin-top: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .toast {
+            background: white;
+            padding: 1rem 1.5rem;
+            border-left: 4px solid var(--sage);
+            box-shadow: var(--shadow-medium);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 300px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.error {
+            border-color: var(--accent);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .admin-sidebar {
+                width: 100%;
+                position: relative;
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <a href="#" class="nav-logo">Portfolio</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Work</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#quote">Get Quote</a></li>
+        </ul>
+        <div class="nav-auth">
+            <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+            <button class="btn btn-primary" onclick="openModal('signup')">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- Main Site Content -->
+    <main id="siteContent">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <span class="hero-tag">Creative Professional</span>
+                <h1 class="hero-title">
+                    Crafting <span>exceptional</span><br>
+                    experiences through design
+                </h1>
+                <p class="hero-description">
+                    I bring ideas to life through thoughtful design and meticulous attention to detail. 
+                    Every project is an opportunity to create something meaningful and memorable.
+                </p>
+                <div class="hero-cta">
+                    <a href="#portfolio" class="btn btn-primary btn-large">View My Work</a>
+                    <a href="#quote" class="btn btn-outline btn-large">Get a Quote</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span>Scroll</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">About Me</span>
+                    <h2 class="section-title">The Story Behind the Work</h2>
+                </div>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                    <div class="about-image-frame">
+                        <div class="about-image-placeholder">Your Photo Here</div>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <h3>Hello, I'm a creative professional passionate about bringing ideas to life</h3>
+                    <p>
+                        With years of experience in my craft, I've had the privilege of working with clients 
+                        ranging from ambitious startups to established enterprises. My approach combines 
+                        strategic thinking with creative execution, ensuring every project not only looks 
+                        beautiful but also achieves its intended goals.
+                    </p>
+                    <p>
+                        I believe in the power of collaboration and clear communication. Every project 
+                        begins with understanding your vision, challenges, and objectives. From there, 
+                        we work together to create solutions that exceed expectations.
+                    </p>
+                    <div class="skills-grid">
+                        <div class="skill-item"><span>Strategic Planning</span></div>
+                        <div class="skill-item"><span>Creative Direction</span></div>
+                        <div class="skill-item"><span>Brand Development</span></div>
+                        <div class="skill-item"><span>Project Management</span></div>
+                        <div class="skill-item"><span>Digital Solutions</span></div>
+                        <div class="skill-item"><span>Consultation</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio" id="portfolio">
+            <div class="section-header">
+                <div>
+                    <span class="section-tag">Selected Work</span>
+                    <h2 class="section-title">Recent Projects</h2>
+                </div>
+                <a href="#" class="btn btn-outline">View All</a>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">Project 1</div>
+                    <div class="portfolio-info">
+                        <h4>Brand Identity</h4>
+                        <p>Visual Design • Strategy</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">Project 2</div>
+                    <div class="portfolio-info">
+                        <h4>Web Experience</h4>
+                        <p>Development • UX Design</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">Project 3</div>
+                    <div class="portfolio-info">
+                        <h4>Digital Campaign</h4>
+                        <p>Marketing • Creative</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">Project 4</div>
+                    <div class="portfolio-info">
+                        <h4>Product Design</h4>
+                        <p>UI/UX • Prototyping</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">Project 5</div>
+                    <div class="portfolio-info">
+                        <h4>Art Direction</h4>
+                        <p>Photography • Styling</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">Project 6</div>
+                    <div class="portfolio-info">
+                        <h4>Mobile App</h4>
+                        <p>Development • Design</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section class="pricing" id="pricing">
+            <div class="section-header" style="justify-content: center; text-align: center;">
+                <div>
+                    <span class="section-tag">Packages</span>
+                    <h2 class="section-title">Transparent Pricing</h2>
+                </div>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <span class="pricing-tier">Starter</span>
+                    <div class="pricing-amount">$500 <span>/ project</span></div>
+                    <p class="pricing-description">Perfect for small projects and quick turnarounds</p>
+                    <ul class="pricing-features">
+                        <li>Single deliverable</li>
+                        <li>2 revision rounds</li>
+                        <li>3-5 day delivery</li>
+                        <li>Email support</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openPaymentModal('Starter', 500)">Get Started</button>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="pricing-tier">Professional</span>
+                    <div class="pricing-amount">$1,500 <span>/ project</span></div>
+                    <p class="pricing-description">Comprehensive solution for growing businesses</p>
+                    <ul class="pricing-features">
+                        <li>Multiple deliverables</li>
+                        <li>5 revision rounds</li>
+                        <li>1-2 week delivery</li>
+                        <li>Priority support</li>
+                        <li>Strategy consultation</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openPaymentModal('Professional', 1500)">Get Started</button>
+                </div>
+                <div class="pricing-card">
+                    <span class="pricing-tier">Enterprise</span>
+                    <div class="pricing-amount">$3,500 <span>/ project</span></div>
+                    <p class="pricing-description">Full-service partnership for ambitious projects</p>
+                    <ul class="pricing-features">
+                        <li>Unlimited deliverables</li>
+                        <li>Unlimited revisions</li>
+                        <li>Custom timeline</li>
+                        <li>Dedicated support</li>
+                        <li>Ongoing consultation</li>
+                        <li>Source files included</li>
+                    </ul>
+                    <button class="btn btn-outline" onclick="openPaymentModal('Enterprise', 3500)">Get Started</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quote Section -->
+        <section class="quote-section" id="quote">
+            <div class="quote-container">
+                <span class="section-tag">Get Started</span>
+                <h2 class="section-title">Request a Custom Quote</h2>
+                <form class="quote-form" id="quoteForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quoteName">Your Name</label>
+                            <input type="text" id="quoteName" required placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="quoteEmail">Email Address</label>
+                            <input type="email" id="quoteEmail" required placeholder="john@example.com">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quoteCompany">Company</label>
+                            <input type="text" id="quoteCompany" placeholder="Your Company">
+                        </div>
+                        <div class="form-group">
+                            <label for="quoteBudget">Budget Range</label>
+                            <select id="quoteBudget">
+                                <option value="">Select budget range</option>
+                                <option value="under-1k">Under $1,000</option>
+                                <option value="1k-5k">$1,000 - $5,000</option>
+                                <option value="5k-10k">$5,000 - $10,000</option>
+                                <option value="10k-25k">$10,000 - $25,000</option>
+                                <option value="over-25k">Over $25,000</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="quoteService">Service Type</label>
+                            <select id="quoteService">
+                                <option value="">Select service</option>
+                                <option value="branding">Brand Identity</option>
+                                <option value="web">Web Design & Development</option>
+                                <option value="app">Mobile App Design</option>
+                                <option value="marketing">Marketing & Campaign</option>
+                                <option value="consulting">Consulting</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quoteTimeline">Timeline</label>
+                            <select id="quoteTimeline">
+                                <option value="">Select timeline</option>
+                                <option value="urgent">Urgent (1-2 weeks)</option>
+                                <option value="standard">Standard (2-4 weeks)</option>
+                                <option value="relaxed">Relaxed (1-2 months)</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="quoteDetails">Project Details</label>
+                        <textarea id="quoteDetails" placeholder="Tell me about your project, goals, and any specific requirements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Submit Quote Request</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Portfolio</h3>
+                    <p>Creating exceptional experiences through thoughtful design and strategic thinking.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#portfolio">Work</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#quote">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Brand Identity</a></li>
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">Mobile Apps</a></li>
+                        <li><a href="#">Consulting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Dribbble</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Portfolio. All rights reserved.</span>
+                <span>Designed with care</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <aside class="admin-sidebar">
+            <div class="admin-logo">Admin Panel</div>
+            <ul class="admin-nav">
+                <li>
+                    <a href="#" class="active" data-section="dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="quotes">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        Quote Requests
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="users">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                        Users
+                    </a>
+                </li>
+                <li>
+                    <a href="#" data-section="payments">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                        Payments
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="logoutAdmin(); return false;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                        </svg>
+                        Exit Admin
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <div class="admin-main">
+            <div class="admin-header">
+                <h1>Dashboard</h1>
+                <span id="adminWelcome">Welcome, Admin</span>
+            </div>
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <h4>Total Revenue</h4>
+                    <div class="value">$12,450</div>
+                    <div class="change">+12% from last month</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Quote Requests</h4>
+                    <div class="value">24</div>
+                    <div class="change">+5 this week</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Active Projects</h4>
+                    <div class="value">8</div>
+                    <div class="change">3 pending review</div>
+                </div>
+                <div class="stat-card">
+                    <h4>Registered Users</h4>
+                    <div class="value">156</div>
+                    <div class="change">+23 this month</div>
+                </div>
+            </div>
+            <div class="admin-table">
+                <div class="admin-table-header">
+                    <h3>Recent Quote Requests</h3>
+                    <button class="btn btn-outline">Export</button>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Service</th>
+                            <th>Budget</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="quotesTableBody">
+                        <tr>
+                            <td>Sarah Johnson</td>
+                            <td>Brand Identity</td>
+                            <td>$5k - $10k</td>
+                            <td>Dec 21, 2025</td>
+                            <td><span class="status-badge pending">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td>Michael Chen</td>
+                            <td>Web Design</td>
+                            <td>$10k - $25k</td>
+                            <td>Dec 20, 2025</td>
+                            <td><span class="status-badge in-progress">In Progress</span></td>
+                        </tr>
+                        <tr>
+                            <td>Emily Davis</td>
+                            <td>Mobile App</td>
+                            <td>$1k - $5k</td>
+                            <td>Dec 19, 2025</td>
+                            <td><span class="status-badge completed">Completed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('login')">&times;</button>
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your account</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary">Sign In</button>
+            </form>
+            <p class="modal-switch">
+                Don't have an account? <a href="#" onclick="switchModal('login', 'signup')">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal('signup')">&times;</button>
+            <h2>Create Account</h2>
+            <p>Join to get started with your projects</p>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6">
+                </div>
+                <button type="submit" class="btn btn-primary">Create Account</button>
+            </form>
+            <p class="modal-switch">
+                Already have an account? <a href="#" onclick="switchModal('signup', 'login')">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal" style="max-width: 520px;">
+            <button class="modal-close" onclick="closeModal('payment')">&times;</button>
+            <h2>Complete Payment</h2>
+            <p>Secure payment powered by Stripe</p>
+            <div class="payment-summary" id="paymentSummary">
+                <div class="payment-summary-row">
+                    <span>Package</span>
+                    <span id="paymentPackage">Professional</span>
+                </div>
+                <div class="payment-summary-row">
+                    <span>Subtotal</span>
+                    <span id="paymentSubtotal">$1,500.00</span>
+                </div>
+                <div class="payment-summary-row total">
+                    <span>Total</span>
+                    <span id="paymentTotal">$1,500.00</span>
+                </div>
+            </div>
+            <form class="payment-form" id="paymentForm">
+                <div class="form-group">
+                    <label for="cardName">Cardholder Name</label>
+                    <input type="text" id="cardName" required placeholder="Name on card">
+                </div>
+                <div class="form-group">
+                    <label for="cardNumber">Card Number</label>
+                    <div class="card-input">
+                        <input type="text" id="cardNumber" required placeholder="1234 5678 9012 3456" maxlength="19">
+                        <div class="card-icons">
+                            <span>💳</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="cardExpiry">Expiry Date</label>
+                        <input type="text" id="cardExpiry" required placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="cardCvc">CVC</label>
+                        <input type="text" id="cardCvc" required placeholder="123" maxlength="4">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Pay Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        const state = {
+            users: [
+                { id: 1, name: 'Admin User', email: 'admin@example.com', password: 'admin123', role: 'admin' }
+            ],
+            quotes: [],
+            payments: [],
+            currentUser: null,
+            selectedPackage: null,
+            selectedPrice: 0
+        };
+
+        // ==================== NAVIGATION ====================
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // ==================== MODAL FUNCTIONS ====================
+        function openModal(type) {
+            document.getElementById(type + 'Modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function switchModal(from, to) {
+            closeModal(from);
+            setTimeout(() => openModal(to), 200);
+        }
+
+        function openPaymentModal(packageName, price) {
+            if (!state.currentUser) {
+                showToast('Please log in to make a purchase', 'error');
+                openModal('login');
+                return;
+            }
+            state.selectedPackage = packageName;
+            state.selectedPrice = price;
+            document.getElementById('paymentPackage').textContent = packageName;
+            document.getElementById('paymentSubtotal').textContent = '$' + price.toFixed(2);
+            document.getElementById('paymentTotal').textContent = '$' + price.toFixed(2);
+            openModal('payment');
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // ==================== TOAST NOTIFICATIONS ====================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast' + (type === 'error' ? ' error' : '');
+            toast.innerHTML = `<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ==================== AUTHENTICATION ====================
+        document.getElementById('signupForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+
+            // Check if user exists
+            if (state.users.find(u => u.email === email)) {
+                showToast('An account with this email already exists', 'error');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: state.users.length + 1,
+                name,
+                email,
+                password,
+                role: 'user'
+            };
+            state.users.push(newUser);
+            state.currentUser = newUser;
+
+            closeModal('signup');
+            updateAuthUI();
+            showToast('Account created successfully!');
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const user = state.users.find(u => u.email === email && u.password === password);
+            if (!user) {
+                showToast('Invalid email or password', 'error');
+                return;
+            }
+
+            state.currentUser = user;
+            closeModal('login');
+            updateAuthUI();
+            showToast('Welcome back, ' + user.name + '!');
+
+            // If admin, show admin panel
+            if (user.role === 'admin') {
+                showAdminPanel();
+            }
+        });
+
+        function updateAuthUI() {
+            const authContainer = document.querySelector('.nav-auth');
+            if (state.currentUser) {
+                authContainer.innerHTML = `
+                    <span style="color: var(--muted); font-size: 0.9rem;">Hello, ${state.currentUser.name.split(' ')[0]}</span>
+                    ${state.currentUser.role === 'admin' ? '<button class="btn btn-outline" onclick="showAdminPanel()">Admin</button>' : ''}
+                    <button class="btn btn-primary" onclick="logout()">Logout</button>
+                `;
+            } else {
+                authContainer.innerHTML = `
+                    <button class="btn btn-outline" onclick="openModal('login')">Login</button>
+                    <button class="btn btn-primary" onclick="openModal('signup')">Sign Up</button>
+                `;
+            }
+        }
+
+        function logout() {
+            state.currentUser = null;
+            updateAuthUI();
+            showToast('Logged out successfully');
+        }
+
+        // ==================== ADMIN PANEL ====================
+        function showAdminPanel() {
+            document.getElementById('siteContent').style.display = 'none';
+            document.getElementById('mainNav').style.display = 'none';
+            document.getElementById('adminPanel').classList.add('active');
+            document.getElementById('adminWelcome').textContent = 'Welcome, ' + state.currentUser.name;
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPanel').classList.remove('active');
+            document.getElementById('siteContent').style.display = 'block';
+            document.getElementById('mainNav').style.display = 'flex';
+        }
+
+        // Admin navigation
+        document.querySelectorAll('.admin-nav a[data-section]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelectorAll('.admin-nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                // In a full implementation, this would switch between different admin sections
+                document.querySelector('.admin-header h1').textContent = 
+                    link.textContent.trim().charAt(0).toUpperCase() + link.textContent.trim().slice(1);
+            });
+        });
+
+        // ==================== QUOTE FORM ====================
+        document.getElementById('quoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const quote = {
+                id: state.quotes.length + 1,
+                name: document.getElementById('quoteName').value,
+                email: document.getElementById('quoteEmail').value,
+                company: document.getElementById('quoteCompany').value,
+                budget: document.getElementById('quoteBudget').value,
+                service: document.getElementById('quoteService').value,
+                timeline: document.getElementById('quoteTimeline').value,
+                details: document.getElementById('quoteDetails').value,
+                date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+                status: 'pending'
+            };
+            state.quotes.push(quote);
+
+            // Add to admin table
+            const tbody = document.getElementById('quotesTableBody');
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${quote.name}</td>
+                <td>${quote.service || 'General'}</td>
+                <td>${quote.budget || 'Not specified'}</td>
+                <td>${quote.date}</td>
+                <td><span class="status-badge pending">Pending</span></td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+
+            // Reset form
+            document.getElementById('quoteForm').reset();
+            showToast('Quote request submitted successfully! We\'ll be in touch soon.');
+        });
+
+        // ==================== PAYMENT FORM ====================
+        document.getElementById('cardNumber').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+            let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+            e.target.value = formatted;
+        });
+
+        document.getElementById('cardExpiry').addEventListener('input', (e) => {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.substring(0, 2) + '/' + value.substring(2);
+            }
+            e.target.value = value;
+        });
+
+        document.getElementById('paymentForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simulate payment processing
+            const payment = {
+                id: state.payments.length + 1,
+                user: state.currentUser,
+                package: state.selectedPackage,
+                amount: state.selectedPrice,
+                date: new Date(),
+                status: 'completed'
+            };
+            state.payments.push(payment);
+
+            closeModal('payment');
+            showToast('Payment successful! Thank you for your purchase.');
+            document.getElementById('paymentForm').reset();
+        });
+
+        // ==================== INITIALIZATION ====================
+        // Check for saved session (in a real app, this would use proper session management)
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+        });
+    </script>
+</body>
+</html>
